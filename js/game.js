@@ -214,14 +214,19 @@
 
     if (state.selectedOpt === q.a) {
       audio.success();
-      state.score += 100;
-      quizFeedback.textContent = 'Correct! Bridge plank activated.';
+      state.streak = (state.streak || 0) + 1;
+      const bonus = state.streak >= 3 ? 25 : 0;
+      state.score += 100 + bonus;
+      quizFeedback.textContent = bonus > 0
+        ? `Correct! ${state.streak}x streak (+${bonus} bonus)!`
+        : 'Correct! Bridge plank activated.';
       quizFeedback.style.color = '#34d399';
       state.targetExplorerX = 120 + ((state.qIdx + 1) / stage.questions.length) * 680;
       submitAnsBtn.classList.add('hidden');
       continueBtn.classList.remove('hidden');
     } else {
       audio.fail();
+      state.streak = 0;
       state.hearts -= 1;
       quizFeedback.textContent = `Incorrect! Correct translation: ${q.a}`;
       quizFeedback.style.color = '#fb7185';
