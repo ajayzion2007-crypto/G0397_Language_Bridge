@@ -170,7 +170,8 @@
 
     quizDirection.textContent = `STAGE ${state.stageIdx + 1} • Q${state.qIdx + 1}/${stage.questions.length} • ${q.dir}`;
     quizWord.textContent = q.q;
-    quizFeedback.textContent = '';
+    quizFeedback.textContent = state.streak >= 2 ? `Active Streak: ${state.streak}x` : '';
+    quizFeedback.style.color = '#94a3b8';
     submitAnsBtn.classList.remove('hidden');
     continueBtn.classList.add('hidden');
 
