@@ -17,3 +17,7 @@ Read the source word in English or Tamil and choose the matching translation. Ea
 | `Mouse Click / 1-4` | Select translation option |
 | `Enter` | Submit selected answer |
 | `Space` | Continue to next bridge plank |
+
+## Visual Indicators & Feedback
+
+Each vocabulary card header displays `STAGE X • Q Y/3` alongside the translation direction, and consecutive correct answers award a `+25` streak bonus.
