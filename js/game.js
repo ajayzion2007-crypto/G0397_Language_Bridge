@@ -168,7 +168,7 @@
     state.selectedOpt = null;
     state.answered = false;
 
-    quizDirection.textContent = q.dir;
+    quizDirection.textContent = `STAGE ${state.stageIdx + 1} • Q${state.qIdx + 1}/${stage.questions.length} • ${q.dir}`;
     quizWord.textContent = q.q;
     quizFeedback.textContent = '';
     submitAnsBtn.classList.remove('hidden');
