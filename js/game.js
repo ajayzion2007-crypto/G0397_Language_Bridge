@@ -428,7 +428,14 @@
     audio.click();
     menuOverlay.classList.add('hidden');
     quizPanel.classList.remove('hidden');
-    loadStage(0, false);
+    window.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && (state.mode === 'playing' || state.mode === 'paused')) {
+      document.getElementById('pauseBtn').click();
+    }
+  });
+
+  loadStage(0, false);
     state.mode = 'playing';
   });
 
@@ -507,7 +514,14 @@
     audio.click();
     endOverlay.classList.add('hidden');
     quizPanel.classList.remove('hidden');
-    loadStage(0, false);
+    window.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && (state.mode === 'playing' || state.mode === 'paused')) {
+      document.getElementById('pauseBtn').click();
+    }
+  });
+
+  loadStage(0, false);
     state.mode = 'playing';
   });
 
@@ -519,7 +533,14 @@
       pauseOverlay.classList.add('hidden');
       endOverlay.classList.add('hidden');
       quizPanel.classList.remove('hidden');
-      loadStage(0, false);
+      window.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && (state.mode === 'playing' || state.mode === 'paused')) {
+      document.getElementById('pauseBtn').click();
+    }
+  });
+
+  loadStage(0, false);
       state.mode = 'playing';
     },
     onReturnWelcome: () => {
@@ -527,6 +548,13 @@
       endOverlay.classList.add('hidden');
       quizPanel.classList.add('hidden');
       state.mode = 'menu';
+    }
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && (state.mode === 'playing' || state.mode === 'paused')) {
+      document.getElementById('pauseBtn').click();
     }
   });
 
