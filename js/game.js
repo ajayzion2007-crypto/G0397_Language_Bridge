@@ -265,7 +265,8 @@
       nextLevelBtn.style.display = 'none';
     } else {
       endTitle.textContent = `STAGE ${state.stageIdx + 1} COMPLETE`;
-      endMessage.textContent = `Category "${STAGES[state.stageIdx].category}" mastered!`;
+      const acc = Math.round((state.hearts / 3) * 100);
+      endMessage.textContent = `Category "${STAGES[state.stageIdx].category}" mastered! (Health Rating: ${acc}%)`;
       nextLevelBtn.style.display = 'inline-flex';
     }
     endScore.textContent = state.score;
