@@ -128,3 +128,15 @@ body.theme-island {
 .hidden {
   display: none !important;
 }
+
+.gh-btn:focus-visible,
+.quiz-opt-btn:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .welcome-title { font-size: 1.9rem; }
+  .welcome-play-btn { width: 100%; }
+  .quiz-options { grid-template-columns: 1fr; }
+}
